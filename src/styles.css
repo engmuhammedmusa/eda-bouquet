@@ -1,0 +1,851 @@
+/* ==========================================================================
+   EDA — A Bouquet That Never Dies
+   Luxury Botanical Visual System (Mobile-First, iPhone Optimized)
+   Palette: Midnight Obsidian, Burgundy Velvet, Blush Silk, Warm Ivory,
+            Botanical Emerald, Champagne Gold
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #050507;
+  --bg-midnight: #0a080c;
+  --bg-candlelight: #161014;
+
+  --gold-deep: #7a5a28;
+  --gold-antique: #b38a47;
+  --gold-champagne: #dab978;
+  --gold-luminous: #f3dfb3;
+  --gold-spark: #fff9ea;
+
+  --ivory-warm: #f2eadf;
+  --ivory-silk: #dfd3c1;
+  --ivory-muted: rgba(242, 234, 223, 0.74);
+  --ivory-whisper: rgba(242, 234, 223, 0.48);
+
+  --burgundy-velvet: #7c1329;
+  --blush-silk: #dba0b1;
+  --emerald-deep: #15402d;
+
+  --font-serif: 'Cormorant Garamond', 'Baskerville', 'Palatino Linotype', 'Georgia', serif;
+  --font-script: 'Alex Brush', 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', cursive;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory-warm);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Visually hidden accessible heading */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Main App Viewport */
+#app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #110c10 0%, #070609 58%, #030305 100%);
+}
+
+/* Ambient Candlelight Illumination Overlay (warms during Act 3-6) */
+#ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(218, 185, 120, 0.11) 0%, rgba(124, 19, 41, 0.065) 38%, transparent 72%),
+    radial-gradient(ellipse at 50% 72%, rgba(218, 185, 120, 0.05) 0%, transparent 60%);
+  transition: opacity 2.8s var(--ease-silk);
+}
+
+#app.illuminated #ambient-glow {
+  opacity: 1;
+}
+
+/* Subtle Museum Archival Velvet Texture */
+#velvet-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Procedural Botanical & Starfield Canvas */
+#garden-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  display: block;
+  touch-action: manipulation;
+}
+
+/* Subtle Cinematic Vignette Frame */
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(2, 2, 4, 0.72) 100%);
+}
+
+/* ==========================================================================
+   Discreet Top Controls (Sound Toggle)
+   ========================================================================== */
+#top-bar {
+  position: fixed;
+  top: calc(14px + var(--safe-top));
+  right: calc(16px + var(--safe-right));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-control {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(218, 185, 120, 0.24);
+  background: rgba(8, 7, 11, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--gold-champagne);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.3s ease, opacity 0.4s ease;
+}
+
+.icon-control:hover,
+.icon-control:focus-visible {
+  border-color: rgba(218, 185, 120, 0.62);
+  background: rgba(20, 15, 20, 0.75);
+  outline: none;
+}
+
+.icon-control:active {
+  transform: scale(0.94);
+}
+
+.sound-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+}
+
+.sound-bars span {
+  display: block;
+  width: 1.8px;
+  background: var(--gold-champagne);
+  border-radius: 2px;
+  height: 4px;
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+
+.icon-control.playing .sound-bars span:nth-child(1) {
+  animation: soundPulse 1.3s ease-in-out infinite 0s;
+}
+.icon-control.playing .sound-bars span:nth-child(2) {
+  animation: soundPulse 1.3s ease-in-out infinite 0.25s;
+}
+.icon-control.playing .sound-bars span:nth-child(3) {
+  animation: soundPulse 1.3s ease-in-out infinite 0.5s;
+}
+.icon-control.playing .sound-bars span:nth-child(4) {
+  animation: soundPulse 1.3s ease-in-out infinite 0.15s;
+}
+
+.icon-control:not(.playing) .sound-bars {
+  opacity: 0.48;
+}
+.icon-control:not(.playing) .sound-bars span:nth-child(1) { height: 4px; }
+.icon-control:not(.playing) .sound-bars span:nth-child(2) { height: 8px; }
+.icon-control:not(.playing) .sound-bars span:nth-child(3) { height: 5px; }
+.icon-control:not(.playing) .sound-bars span:nth-child(4) { height: 3px; }
+
+.mute-slash {
+  position: absolute;
+  width: 18px;
+  height: 1.2px;
+  background: rgba(218, 185, 120, 0.72);
+  transform: rotate(-38deg);
+  transition: opacity 0.3s ease;
+}
+
+.icon-control.playing .mute-slash {
+  opacity: 0;
+}
+
+@keyframes soundPulse {
+  0%, 100% { height: 3px; }
+  50% { height: 13px; }
+}
+
+/* ==========================================================================
+   Act 1: Opening Sealed Envelope Stage
+   ========================================================================== */
+#opening-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(28px + var(--safe-top)) 24px calc(32px + var(--safe-bottom));
+  transition: opacity 1.5s var(--ease-cinematic), visibility 1.5s;
+}
+
+#opening-stage.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-quote {
+  font-family: var(--font-script);
+  font-size: clamp(1.75rem, 6.2vw, 2.75rem);
+  line-height: 1.32;
+  color: var(--ivory-warm);
+  text-align: center;
+  max-width: 540px;
+  margin-bottom: clamp(28px, 5.5vh, 48px);
+  font-weight: 400;
+  text-shadow: 0 4px 26px rgba(218, 185, 120, 0.22);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeRise 1.9s var(--ease-cinematic) 0.35s forwards;
+}
+
+.envelope-wrapper {
+  position: relative;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeRise 2.1s var(--ease-cinematic) 1.05s forwards;
+}
+
+#envelope-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  width: min(84vw, 336px);
+  aspect-ratio: 336 / 224;
+  display: block;
+  perspective: 950px;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 32px rgba(218, 185, 120, 0.12));
+  transition: transform 0.6s var(--ease-cinematic), filter 0.6s ease;
+}
+
+#envelope-btn:hover,
+#envelope-btn:focus-visible {
+  transform: translateY(-4px) scale(1.015);
+  filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 42px rgba(218, 185, 120, 0.24));
+  outline: none;
+}
+
+#envelope-btn:active {
+  transform: scale(0.985);
+}
+
+.envelope-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Envelope Top Flap 3D Unfold */
+#env-top-flap {
+  transform-origin: 168px 10px;
+  transition: transform 1.25s var(--ease-cinematic);
+}
+
+#env-inner-glow {
+  opacity: 0;
+  transition: opacity 0.95s ease 0.18s;
+}
+
+#env-wax-seal {
+  transform-origin: 168px 124px;
+  transition: transform 0.65s var(--ease-cinematic), opacity 0.65s ease;
+}
+
+/* Subtle breathing aura on golden heart seal */
+#seal-aura {
+  animation: sealBreathe 3.2s ease-in-out infinite;
+}
+
+@keyframes sealBreathe {
+  0%, 100% { opacity: 0.28; transform: scale(0.96); transform-origin: 168px 124px; }
+  50% { opacity: 0.68; transform: scale(1.08); transform-origin: 168px 124px; }
+}
+
+#opening-stage.opening #env-wax-seal {
+  transform: scale(1.18);
+  opacity: 0;
+}
+
+#opening-stage.opening #env-top-flap {
+  transform: rotateX(172deg);
+}
+
+#opening-stage.opening #env-inner-glow {
+  opacity: 1;
+}
+
+#opening-stage.opening #envelope-btn {
+  transform: translateY(10px) scale(1.06);
+  filter: drop-shadow(0 20px 60px rgba(218, 185, 120, 0.42));
+}
+
+.envelope-cue {
+  margin-top: 24px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(218, 185, 120, 0.66);
+  opacity: 0;
+  animation: fadeSimple 1.8s ease 2.4s forwards;
+}
+
+/* ==========================================================================
+   Act 3: Teaser Message ("Of all the flowers in the world...")
+   ========================================================================== */
+#teaser-stage {
+  position: fixed;
+  top: calc(11vh + var(--safe-top));
+  left: 0;
+  right: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  padding: 0 26px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.4s var(--ease-cinematic), transform 1.4s var(--ease-cinematic);
+}
+
+#teaser-stage.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#teaser-stage.visible.docked {
+  top: calc(7.5vh + var(--safe-top));
+  opacity: 0.88;
+}
+
+#teaser-stage.visible.finale-whisper {
+  top: calc(14px + var(--safe-top));
+  padding: 0 64px;
+  opacity: 0.92;
+}
+
+#teaser-stage.visible.finale-whisper .teaser-text {
+  font-size: clamp(0.88rem, 2.8vw, 1.05rem);
+  color: var(--gold-luminous);
+}
+
+.teaser-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.18rem, 4.1vw, 1.62rem);
+  line-height: 1.48;
+  letter-spacing: 0.02em;
+  color: var(--ivory-warm);
+  text-align: center;
+  max-width: 520px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.92), 0 0 28px rgba(218, 185, 120, 0.2);
+}
+
+/* ==========================================================================
+   Act 4: Interactive Letters Panel ("Three Letters, Three Meanings")
+   ========================================================================== */
+#letters-ui {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(24px + var(--safe-bottom));
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 22px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.2s var(--ease-cinematic), transform 1.2s var(--ease-cinematic);
+}
+
+#letters-ui.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.meaning-card {
+  pointer-events: auto;
+  min-height: 98px;
+  width: min(92vw, 440px);
+  padding: 16px 22px 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(16, 12, 16, 0.76) 0%, rgba(8, 6, 10, 0.86) 100%);
+  border: 1px solid rgba(218, 185, 120, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(243, 223, 179, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.meaning-card.active-glow {
+  border-color: rgba(218, 185, 120, 0.48);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 28px rgba(218, 185, 120, 0.12);
+}
+
+.meaning-title {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  margin-bottom: 7px;
+  transition: opacity 0.35s ease;
+}
+
+.meaning-body {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.06rem, 3.7vw, 1.28rem);
+  line-height: 1.45;
+  color: var(--ivory-warm);
+  transition: opacity 0.35s ease;
+}
+
+/* Quick accessible letter pills / progress pearls */
+.letter-pearls {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.pearl-btn {
+  background: none;
+  border: none;
+  color: rgba(242, 234, 223, 0.52);
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  padding: 6px 10px;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.4s ease, transform 0.3s ease;
+}
+
+.pearl-btn::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  margin: 4px auto 0;
+  background: rgba(218, 185, 120, 0.28);
+  transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.pearl-btn.visited {
+  color: var(--gold-luminous);
+}
+
+.pearl-btn.visited::after {
+  background: var(--gold-champagne);
+  box-shadow: 0 0 8px rgba(218, 185, 120, 0.8);
+}
+
+.pearl-btn.selected {
+  color: var(--gold-spark);
+  transform: translateY(-1px);
+}
+
+.pearl-btn.selected::after {
+  transform: scale(1.45);
+  background: var(--gold-spark);
+}
+
+#continue-finale-btn {
+  pointer-events: auto;
+  margin-top: 10px;
+  background: none;
+  border: none;
+  padding: 7px 16px;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.9s ease, transform 0.9s ease, color 0.3s ease, visibility 0.9s;
+}
+
+#continue-finale-btn.visible {
+  opacity: 0.88;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#continue-finale-btn:hover,
+#continue-finale-btn:focus-visible {
+  opacity: 1;
+  color: var(--gold-spark);
+  outline: none;
+}
+
+/* Accessible Transparent Hit Targets over Canvas Floral Letters */
+#canvas-hit-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.canvas-hit-btn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 16px;
+}
+
+.canvas-hit-btn:focus-visible {
+  outline: 1px solid rgba(218, 185, 120, 0.55);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Hidden Romantic Detail: Single Golden Rose Secret Overlay
+   ========================================================================== */
+#golden-rose-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 3, 6, 0.62);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.65s var(--ease-cinematic), visibility 0.65s;
+}
+
+#golden-rose-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.secret-rose-card {
+  position: relative;
+  width: min(90vw, 410px);
+  padding: 30px 26px 26px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 0%, rgba(44, 32, 18, 0.92) 0%, rgba(11, 9, 13, 0.96) 72%);
+  border: 1px solid rgba(218, 185, 120, 0.44);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 40px rgba(218, 185, 120, 0.16);
+  text-align: center;
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.65s var(--ease-cinematic);
+}
+
+#golden-rose-modal.open .secret-rose-card {
+  transform: scale(1) translateY(0);
+}
+
+.secret-rose-label {
+  font-family: var(--font-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  margin-bottom: 14px;
+}
+
+.secret-rose-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.16rem, 4vw, 1.42rem);
+  line-height: 1.56;
+  color: var(--ivory-warm);
+  margin-bottom: 20px;
+  text-shadow: 0 2px 16px rgba(218, 185, 120, 0.18);
+}
+
+.secret-close-btn {
+  background: none;
+  border: 1px solid rgba(218, 185, 120, 0.32);
+  border-radius: 999px;
+  padding: 7px 22px;
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-luminous);
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.secret-close-btn:hover,
+.secret-close-btn:focus-visible {
+  background: rgba(218, 185, 120, 0.14);
+  border-color: rgba(218, 185, 120, 0.68);
+  outline: none;
+}
+
+/* ==========================================================================
+   Act 6: Final Romantic Reveal
+   ========================================================================== */
+#finale-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 16;
+  padding: 18px 24px calc(18px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.68) 26%, rgba(5, 5, 8, 0.9) 100%);
+  transition: opacity 1.6s var(--ease-cinematic), visibility 1.6s;
+}
+
+#finale-stage.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.finale-poem {
+  max-width: 460px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.2vh, 12px);
+}
+
+.poem-line {
+  font-family: var(--font-serif);
+  font-size: clamp(1.04rem, 3.6vw, 1.32rem);
+  line-height: 1.42;
+  letter-spacing: 0.015em;
+  color: var(--ivory-warm);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.5s var(--ease-cinematic), transform 1.5s var(--ease-cinematic);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95);
+}
+
+.poem-line.highlight {
+  color: var(--gold-luminous);
+  font-style: italic;
+  font-size: clamp(1.12rem, 3.9vw, 1.44rem);
+}
+
+.poem-line.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.finale-signature {
+  margin-top: clamp(12px, 2.2vh, 22px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.8s var(--ease-cinematic), transform 1.8s var(--ease-cinematic);
+}
+
+.finale-signature.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sig-forever {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.95rem, 3.1vw, 1.1rem);
+  color: var(--ivory-muted);
+  letter-spacing: 0.04em;
+}
+
+.sig-name {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 6.2vw, 2.45rem);
+  line-height: 1.18;
+  color: var(--gold-champagne);
+  margin-top: 2px;
+  text-shadow: 0 2px 22px rgba(218, 185, 120, 0.28);
+}
+
+.finale-actions {
+  pointer-events: auto;
+  margin-top: clamp(10px, 1.8vh, 16px);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.finale-actions.revealed {
+  opacity: 1;
+}
+
+.whisper-action {
+  background: none;
+  border: none;
+  font-family: var(--font-serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(218, 185, 120, 0.74);
+  cursor: pointer;
+  padding: 6px 8px;
+  transition: color 0.3s ease;
+}
+
+.whisper-action:hover,
+.whisper-action:focus-visible {
+  color: var(--gold-luminous);
+  outline: none;
+}
+
+.whisper-dot {
+  color: rgba(218, 185, 120, 0.28);
+  font-size: 0.7rem;
+}
+
+/* Keyframes */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSimple {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Compact Landscape / Short Viewport Safeguards */
+@media (max-height: 670px) {
+  .opening-quote {
+    font-size: clamp(1.45rem, 5vw, 2rem);
+    margin-bottom: 18px;
+  }
+  #envelope-btn {
+    width: min(68vw, 260px);
+  }
+  .meaning-card {
+    min-height: 80px;
+    padding: 12px 18px;
+  }
+  #finale-stage {
+    padding-top: 10px;
+    padding-bottom: calc(10px + var(--safe-bottom));
+  }
+  .finale-poem {
+    gap: 4px;
+  }
+  .poem-line {
+    font-size: 0.98rem;
+  }
+  .sig-name {
+    font-size: 1.65rem;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.35s !important;
+  }
+  .opening-quote,
+  .envelope-wrapper,
+  .envelope-cue {
+    opacity: 1;
+    transform: none;
+  }
+}
