@@ -5,16 +5,16 @@
 (function () {
   const LETTER_MEANINGS = {
     E: {
-      title: 'E  —  Every day',
-      quote: '“Every day, I find another reason to love you.”'
+      title: 'E  —  Ebediyen',
+      quote: '“Her gün, seni sevmek için yeni bir sebep buluyorum.”'
     },
     D: {
-      title: 'D  —  Dream',
-      quote: '“You are the dream I never want to wake up from.”'
+      title: 'D  —  Düşüm',
+      quote: '“Hiç uyanmak istemediğim en güzel düşümsün.”'
     },
     A: {
-      title: 'A  —  Always',
-      quote: '“Today, tomorrow, and every day after.”'
+      title: 'A  —  Aşkım',
+      quote: '“Bugün, yarın ve ondan sonraki her gün.”'
     }
   };
 
@@ -59,7 +59,7 @@
     function updateSoundButtonUI(playing) {
       soundBtn.classList.toggle('playing', playing);
       soundBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      soundBtn.setAttribute('aria-label', playing ? 'Mute instrumental music' : 'Play instrumental music');
+      soundBtn.setAttribute('aria-label', playing ? 'Müziği sessize al' : 'Enstrümantal müziği aç');
     }
 
     // Initialize Botanical & Starfield Scene
@@ -251,7 +251,7 @@
       clearFinaleTimers();
       finaleStage.classList.remove('visible');
       const teaserText = teaserStage.querySelector('.teaser-text');
-      teaserText.textContent = '“Of all the flowers in the world, my favorite has three letters.”';
+      teaserText.textContent = '“Dünyadaki tüm çiçeklerin içinde, en sevdiğimin adı üç harfli.”';
       teaserStage.classList.add('visible', 'docked');
 
       scene.phase = 'eda_interactive';
@@ -270,12 +270,12 @@
       continueFinaleBtn.classList.remove('visible');
       teaserStage.classList.remove('visible', 'docked');
       const teaserText = teaserStage.querySelector('.teaser-text');
-      teaserText.textContent = '“Of all the flowers in the world, my favorite has three letters.”';
+      teaserText.textContent = '“Dünyadaki tüm çiçeklerin içinde, en sevdiğimin adı üç harfli.”';
 
       appEl.classList.remove('illuminated');
       meaningCard.classList.remove('active-glow');
-      meaningTitle.textContent = 'Touch Her Floral Name';
-      meaningBody.textContent = 'Touch E, D, or A to reveal what each letter holds.';
+      meaningTitle.textContent = 'Çiçekten İsmine Dokun';
+      meaningBody.textContent = 'Her harfin sakladığı anlamı görmek için E, D veya A\'ya dokun.';
       visitedLetters.clear();
       pearlBtns.forEach((b) => b.classList.remove('visited', 'selected'));
 

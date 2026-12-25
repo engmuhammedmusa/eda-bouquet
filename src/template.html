@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#050507" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="For Eda" />
-  <meta name="description" content="EDA — A Bouquet That Never Dies. A handcrafted interactive botanical artwork for Eda, from Muhammed." />
-  <title>EDA — A Bouquet That Never Dies</title>
+  <meta name="apple-mobile-web-app-title" content="Eda İçin" />
+  <meta name="description" content="EDA — Hiç Solmayan Bir Buket. Eda için, Muhammed'den el yapımı interaktif bir botanik sanat eseri." />
+  <title>EDA — Hiç Solmayan Bir Buket</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070609'/%3E%3Cpath d='M32 48C32 48 14 36.8 14 25.2C14 19.4 18.6 15.2 23.8 15.2C27.4 15.2 30.4 17.2 32 20C33.6 17.2 36.6 15.2 40.2 15.2C45.4 15.2 50 19.4 50 25.2C50 36.8 32 48 32 48Z' fill='none' stroke='%23dab978' stroke-width='3'/%3E%3C/svg%3E" />
 
   <!-- Progressive Typography Enhancement (gracefully falls back offline to native serif/calligraphy) -->
@@ -22,7 +22,7 @@
 </head>
 <body>
   <main id="app" role="main">
-    <h1 class="sr-only">EDA — A Bouquet That Never Dies, a gift for Eda from Muhammed</h1>
+    <h1 class="sr-only">EDA — Hiç Solmayan Bir Buket, Muhammed'den Eda'ya bir hediye</h1>
 
     <!-- Soft Ambient Illumination & Archival Velvet Depth -->
     <div id="ambient-glow" aria-hidden="true"></div>
@@ -34,14 +34,14 @@
 
     <!-- Keyboard-Accessible Focus Regions for Floral Letters E, D, A (pointer-events pass directly to canvas) -->
     <div id="canvas-hit-layer">
-      <button type="button" class="canvas-hit-btn" data-letter="E" style="pointer-events:none" aria-label="Floral Letter E — Every day"></button>
-      <button type="button" class="canvas-hit-btn" data-letter="D" style="pointer-events:none" aria-label="Floral Letter D — Dream"></button>
-      <button type="button" class="canvas-hit-btn" data-letter="A" style="pointer-events:none" aria-label="Floral Letter A — Always"></button>
+      <button type="button" class="canvas-hit-btn" data-letter="E" style="pointer-events:none" aria-label="Çiçek Harf E — Ebediyen"></button>
+      <button type="button" class="canvas-hit-btn" data-letter="D" style="pointer-events:none" aria-label="Çiçek Harf D — Düşüm"></button>
+      <button type="button" class="canvas-hit-btn" data-letter="A" style="pointer-events:none" aria-label="Çiçek Harf A — Aşkım"></button>
     </div>
 
     <!-- Discreet Top-Right Instrumental Music Toggle -->
     <div id="top-bar">
-      <button type="button" id="sound-toggle" class="icon-control" aria-label="Play instrumental music" aria-pressed="false">
+      <button type="button" id="sound-toggle" class="icon-control" aria-label="Enstrümantal müziği aç" aria-pressed="false">
         <span class="sound-bars" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </span>
@@ -50,11 +50,11 @@
     </div>
 
     <!-- 1. Opening Experience: Handwritten Message & Sealed Envelope with Golden Heart -->
-    <section id="opening-stage" aria-label="Opening sealed envelope">
-      <p class="opening-quote">“For someone who deserves flowers that never die.”</p>
+    <section id="opening-stage" aria-label="Mühürlü açılış zarfı">
+      <p class="opening-quote">“Hiç solmayan çiçekleri hak eden biri için.”</p>
 
       <div class="envelope-wrapper">
-        <button type="button" id="envelope-btn" aria-label="Touch the golden heart seal to open your gift">
+        <button type="button" id="envelope-btn" aria-label="Hediyeni açmak için altın kalp mührüne dokun">
           <svg class="envelope-svg" viewBox="0 0 336 224" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <!-- Luxury Antique Ivory-Parchment Chiaroscuro Gradients -->
@@ -159,58 +159,58 @@
             </g>
           </svg>
         </button>
-        <p class="envelope-cue">Touch the golden heart</p>
+        <p class="envelope-cue">Altın kalbe dokun</p>
       </div>
     </section>
 
     <!-- 3. The Secret of Eda — Poetic Reveal Banner -->
     <div id="teaser-stage" aria-live="polite">
-      <p class="teaser-text">“Of all the flowers in the world, my favorite has three letters.”</p>
+      <p class="teaser-text">“Dünyadaki tüm çiçeklerin içinde, en sevdiğimin adı üç harfli.”</p>
     </div>
 
     <!-- 4. Three Letters, Three Meanings Interactive Panel -->
-    <section id="letters-ui" aria-label="Three Letters, Three Meanings">
+    <section id="letters-ui" aria-label="Üç Harf, Üç Anlam">
       <div id="meaning-card" class="meaning-card" aria-live="polite">
-        <p id="meaning-title" class="meaning-title">Touch Her Floral Name</p>
-        <p id="meaning-body" class="meaning-body">Touch E, D, or A to reveal what each letter holds.</p>
+        <p id="meaning-title" class="meaning-title">Çiçekten İsmine Dokun</p>
+        <p id="meaning-body" class="meaning-body">Her harfin sakladığı anlamı görmek için E, D veya A'ya dokun.</p>
       </div>
 
-      <div class="letter-pearls" role="group" aria-label="Select floral letter">
+      <div class="letter-pearls" role="group" aria-label="Çiçek harfi seç">
         <button type="button" class="pearl-btn" data-letter="E">E</button>
         <button type="button" class="pearl-btn" data-letter="D">D</button>
         <button type="button" class="pearl-btn" data-letter="A">A</button>
       </div>
 
-      <button type="button" id="continue-finale-btn">Unfold Final Message &nbsp;&#10022;</button>
+      <button type="button" id="continue-finale-btn">Son Mesajı Aç &nbsp;&#10022;</button>
     </section>
 
     <!-- 5. Hidden Romantic Detail: Single Golden Rose Secret Message -->
     <div id="golden-rose-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="golden-rose-heading">
       <div class="secret-rose-card">
-        <p id="golden-rose-heading" class="secret-rose-label">The Golden Rose</p>
-        <p class="secret-rose-quote">“If I could give you one thing forever, it would be the ability to see yourself through my eyes.”</p>
-        <button type="button" id="close-rose-modal" class="secret-close-btn">Keep in My Heart</button>
+        <p id="golden-rose-heading" class="secret-rose-label">Altın Gül</p>
+        <p class="secret-rose-quote">“Sana sonsuza dek tek bir şey verebilseydim, kendini benim gözlerimden görmeni sağlardım.”</p>
+        <button type="button" id="close-rose-modal" class="secret-close-btn">Kalbimde Sakla</button>
       </div>
     </div>
 
     <!-- 6. Final Romantic Reveal & Handwritten Signature -->
-    <section id="finale-stage" aria-label="Final romantic message">
+    <section id="finale-stage" aria-label="Son romantik mesaj">
       <div class="finale-poem">
-        <p class="poem-line">“Real flowers fade.</p>
-        <p class="poem-line">These never will.</p>
-        <p class="poem-line">Because some things deserve to last forever.</p>
-        <p class="poem-line highlight">And Eda, you are one of them.”</p>
+        <p class="poem-line">“Gerçek çiçekler solar.</p>
+        <p class="poem-line">Bunlar ise asla.</p>
+        <p class="poem-line">Çünkü bazı şeyler sonsuza dek yaşamayı hak eder.</p>
+        <p class="poem-line highlight">Ve Eda, sen onlardan birisin.”</p>
       </div>
 
       <div id="finale-signature" class="finale-signature">
-        <span class="sig-forever">Forever yours,</span>
+        <span class="sig-forever">Sonsuza dek senin,</span>
         <span class="sig-name">Muhammed.</span>
       </div>
 
       <div id="finale-actions" class="finale-actions">
-        <button type="button" id="explore-letters-btn" class="whisper-action">Explore E · D · A</button>
+        <button type="button" id="explore-letters-btn" class="whisper-action">E · D · A Keşfet</button>
         <span class="whisper-dot" aria-hidden="true">&#10022;</span>
-        <button type="button" id="replay-btn" class="whisper-action">Bloom Again</button>
+        <button type="button" id="replay-btn" class="whisper-action">Yeniden Aç</button>
       </div>
     </section>
   </main>
